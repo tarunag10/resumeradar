@@ -60,7 +60,8 @@ export function SourcePanel({
     if (!target) return;
     const container = bodyRef.current;
     const offset = (target as HTMLElement).offsetTop - container.clientHeight / 2 + 40;
-    container.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    container.scrollTo({ top: Math.max(0, offset), behavior: reduceMotion ? 'auto' : 'smooth' });
   }, [activeTerm, source]);
 
   const termByLower = useMemo(() => {

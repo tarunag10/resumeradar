@@ -82,7 +82,7 @@ export function ResultsDashboard({ result, resumeText, jobPostText }: ResultsDas
       </p>
 
       {/* Sticky score + tab strip */}
-      <div className='-mx-4 mb-6 border-y border-[var(--border)] bg-[var(--blur-bg)] px-4 backdrop-blur md:sticky md:top-[61px] md:z-20'>
+      <div className='-mx-4 mb-6 border-y border-[var(--border)] bg-[var(--blur-bg)] px-4 backdrop-blur md:sticky md:top-[57px] md:z-20'>
         <div className='mx-auto flex max-w-5xl flex-col gap-2 py-2.5 md:flex-row md:items-center md:justify-between'>
           <div className='flex items-center gap-3'>
             <span className='font-display text-3xl tabular leading-none'>{result.matchScore}%</span>
@@ -224,10 +224,6 @@ export function ResultsDashboard({ result, resumeText, jobPostText }: ResultsDas
 
       {tab === 'gaps' && (
         <div role='tabpanel' id='result-panel-gaps' aria-labelledby='result-tab-gaps' className='space-y-4'>
-          <div className='card p-5 animate-fade-up'>
-            <JobInsights insights={result.jobInsights} />
-          </div>
-
           <div className='grid gap-4 md:grid-cols-2'>
             <div className='card p-5 animate-fade-up'>
               <KeywordChips
@@ -252,6 +248,10 @@ export function ResultsDashboard({ result, resumeText, jobPostText }: ResultsDas
                 emptyMessage='No obvious missing keywords detected.'
               />
             </div>
+          </div>
+
+          <div className='card p-5 animate-fade-up'>
+            <JobInsights insights={result.jobInsights} />
           </div>
 
           <div className='card p-5 animate-fade-up'>

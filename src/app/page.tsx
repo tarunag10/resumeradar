@@ -352,7 +352,8 @@ export default function Home() {
 
       {/* Header */}
       <header className='sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--blur-bg)] backdrop-blur'>
-        <div className='mx-auto flex max-w-6xl items-center gap-2 px-4 py-3'>
+        <div className='px-4'>
+        <div className='mx-auto flex max-w-5xl items-center gap-2 py-3'>
           <a href='#top' className='flex items-center gap-2.5'>
             <RadarMark />
             <span className='font-display text-xl tracking-tight'>ResumeRadar</span>
@@ -383,24 +384,27 @@ export default function Home() {
             </button>
           </div>
         </div>
+        </div>
 
-        <nav aria-label='Sections, compact' className='mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 pb-2 md:hidden'>
-          {NAV_LINKS.map(link => (
-            <a
-              key={link.href}
-              href={link.href}
-              className='shrink-0 rounded-full px-3 py-1 text-xs text-[var(--muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]'
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <div className='px-4 md:hidden'>
+          <nav aria-label='Sections, compact' className='mx-auto flex max-w-5xl gap-1 overflow-x-auto pb-2'>
+            {NAV_LINKS.map(link => (
+              <a
+                key={link.href}
+                href={link.href}
+                className='shrink-0 rounded-full px-3 py-1 text-xs text-[var(--muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]'
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
       </header>
 
       <main className='flex-1'>
         {/* Hero */}
         <section id='top' className='px-4 pb-14 pt-10 md:pb-20 md:pt-16'>
-          <div className='mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12'>
+          <div className='mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-12 lg:gap-12'>
             <div className='lg:col-span-5'>
               <p className='mono-label'>Local match report</p>
               <h1 className='font-display mt-4 text-[2.6rem] leading-[1.02] sm:text-5xl lg:text-[3.4rem]'>
@@ -672,18 +676,21 @@ export default function Home() {
 
         {/* FAQ */}
         <section id='faq' className='scroll-mt-24 border-t border-[var(--border)] px-4 py-16 md:py-24'>
-          <div className='mx-auto max-w-3xl'>
-            <p className='mono-label'>Questions</p>
-            <h2 className='font-display mt-2 text-3xl md:text-4xl'>FAQ</h2>
-            <div className='mt-6'>
-              <FAQ />
+          <div className='mx-auto max-w-5xl'>
+            <div className='max-w-3xl'>
+              <p className='mono-label'>Questions</p>
+              <h2 className='font-display mt-2 text-3xl md:text-4xl'>FAQ</h2>
+              <div className='mt-6'>
+                <FAQ />
+              </div>
             </div>
           </div>
         </section>
 
         {/* Context */}
         <section className='border-t border-[var(--border)] bg-[var(--surface-2)]/60 px-4 py-14 md:py-16'>
-          <div className='mx-auto max-w-3xl'>
+          <div className='mx-auto max-w-5xl'>
+            <div className='max-w-3xl'>
             <h2 className='font-display text-2xl md:text-3xl'>Why keyword matching matters</h2>
             <div className='mt-3 space-y-3 text-sm leading-relaxed text-[var(--muted)]'>
               <p>
@@ -693,12 +700,13 @@ export default function Home() {
                 This tool points at the gaps so you can make honest, targeted edits before applying. It is a guide, not a gatekeeper.
               </p>
             </div>
+            </div>
           </div>
         </section>
 
         {/* Closing CTA */}
         <section className='border-t border-[var(--border)] px-4 py-16 md:py-24'>
-          <div className='mx-auto max-w-3xl text-center'>
+          <div className='mx-auto max-w-5xl text-center'>
             <h2 className='font-display text-3xl md:text-4xl'>Ready to see your gaps?</h2>
             <p className='mx-auto mt-3 max-w-[46ch] text-sm text-[var(--muted)]'>
               Paste your resume and a job post to get the score in a few seconds.

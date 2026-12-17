@@ -70,7 +70,7 @@ export function MatchHistory({ onSelectEntry, refreshSignal = 0 }: MatchHistoryP
         type='button'
         onClick={() => !isEmpty && setIsOpen(!isOpen)}
         disabled={isEmpty}
-        className='inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors enabled:hover:border-[var(--border-strong)] enabled:hover:text-[var(--foreground)] disabled:cursor-default disabled:opacity-60'
+        className='inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors enabled:hover:border-[var(--border-strong)] enabled:hover:text-[var(--foreground)] disabled:cursor-default disabled:border-dashed'
         aria-expanded={isEmpty ? undefined : isOpen}
         aria-haspopup={isEmpty ? undefined : 'dialog'}
         aria-label={isEmpty ? 'No saved matches yet' : `Saved matches (${history.length})`}

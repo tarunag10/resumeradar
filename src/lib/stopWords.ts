@@ -12,7 +12,16 @@ export const STOP_WORDS = new Set([
   'below', 'between', 'under', 'again', 'further', 'then', 'once', 'here',
   'there', 'where', 'when', 'why', 'how', 'all', 'any', 'both', 'each', 'few',
   'more', 'most', 'other', 'some', 'such', 'no', 'nor', 'not', 'only', 'own',
-  'same', 'so', 'than', 'too', 'very', 'can', 'will', 'just'
+  'same', 'so', 'than', 'too', 'very', 'can', 'will', 'just',
+  // Pronouns and generic filler that show up in almost every job post and say
+  // nothing about the role (for example "our growing team", "strong proficiency").
+  'we', 'us', 'our', 'ours', 'you', 'your', 'yours', 'they', 'them', 'their',
+  'theirs', 'who', 'what', 'also', 'etc', 'plus', 'join', 'joining', 'looking',
+  'growing', 'grow', 'strong', 'great', 'good', 'excellent', 'years', 'year',
+  'knowledge', 'understanding', 'ability', 'abilities', 'opportunities',
+  'opportunity', 'tools', 'tool', 'related', 'field', 'degree', 'preferred',
+  'required', 'requirements', 'benefits', 'role', 'proficiency', 'proficient',
+  'complex', 'large'
 ]);
 
 export function isStopWord(word: string): boolean {
