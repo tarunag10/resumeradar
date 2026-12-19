@@ -11,6 +11,7 @@ import { Toast, useToast } from '@/components/Toast';
 import { MatchHistory } from '@/components/MatchHistory';
 import { analyzeMatch } from '@/lib/scoring';
 import { RoleMode, ScoringResult } from '@/lib/scoring';
+import type { AnalyzeWorkerResponse } from '@/lib/analyzeWorkerMessages';
 import {
   saveResumeText,
   getResumeText,
@@ -27,8 +28,8 @@ import { loadSampleData } from '@/lib/sampleData';
 import { clearMatchHistory, saveMatchToHistory } from '@/lib/matchHistory';
 import { parseStoredResult } from '@/lib/resultSchema';
 
-// Analysis is synchronous on the main thread; a hard cap keeps a pasted document from
-// freezing the tab without telling the user why.
+// Analysis runs in a Web Worker so a large paste does not freeze the tab. A hard cap
+// keeps a pasted document from stalling the worker without telling the user why.
 const MAX_FIELD_LENGTH = 200_000;
 const MIN_FIELD_LENGTH = 100;
 
@@ -102,7 +103,8 @@ export default function Home() {
   const storageWarningShown = useRef(false);
   const resumeRef = useRef<HTMLTextAreaElement>(null);
   const jobRef = useRef<HTMLTextAreaElement>(null);
-  const analyzeTimer = useRef<number | null>(null);
+  const analyzeWorker = useRef<Worker | null>(null);
+  const analyzeRequestId = useRef(0);
   const { toasts, addToast, removeToast } = useToast();
 
   useEffect(() => {
@@ -152,7 +154,8 @@ export default function Home() {
 
   useEffect(() => {
     return () => {
-      if (analyzeTimer.current) window.clearTimeout(analyzeTimer.current);
+      analyzeWorker.current?.terminate();
+      analyzeWorker.current = null;
     };
   }, []);
 
@@ -201,6 +204,7 @@ export default function Home() {
   }, []);
 
   const handleAnalyze = useCallback(() => {
+    if (isAnalyzing) return;
     if (resumeText.length > MAX_FIELD_LENGTH || jobPostText.length > MAX_FIELD_LENGTH) {
       setError(`Each field is limited to ${MAX_FIELD_LENGTH.toLocaleString()} characters. Trim the text and try again.`);
       return;
@@ -223,9 +227,32 @@ export default function Home() {
     setError(null);
     setIsAnalyzing(true);
 
-    // A short, deliberate delay gives the scan state a moment to read as work happening.
-    analyzeTimer.current = window.setTimeout(() => {
-      const analysisResult = analyzeMatch(resumeText, jobPostText, roleMode);
+    analyzeWorker.current?.terminate();
+    const worker = new Worker(new URL('../workers/analyze.worker.ts', import.meta.url));
+    analyzeWorker.current = worker;
+    const requestId = ++analyzeRequestId.current;
+
+    const releaseWorker = () => {
+      worker.terminate();
+      if (analyzeWorker.current === worker) analyzeWorker.current = null;
+    };
+
+    const failAnalysis = () => {
+      releaseWorker();
+      setError('The analysis could not finish. Please try again.');
+      setIsAnalyzing(false);
+    };
+
+    worker.onmessage = (event: MessageEvent<AnalyzeWorkerResponse>) => {
+      if (event.data.id !== requestId) return;
+      releaseWorker();
+
+      if (event.data.error || !event.data.result) {
+        failAnalysis();
+        return;
+      }
+
+      const analysisResult = event.data.result;
       setResult(analysisResult);
       setAnalyzedInputs({ resumeText, jobPostText, roleMode });
       setShowRestoreNotice(false);
@@ -238,8 +265,12 @@ export default function Home() {
       setHistoryRefresh(value => value + 1);
       setIsAnalyzing(false);
       scrollToResults();
-    }, 360);
-  }, [resumeText, jobPostText, roleMode, addToast, storageAvailable]);
+    };
+
+    worker.onerror = () => failAnalysis();
+
+    worker.postMessage({ id: requestId, resumeText, jobPostText, roleMode });
+  }, [resumeText, jobPostText, roleMode, addToast, storageAvailable, isAnalyzing]);
 
   const handleLoadSample = useCallback(() => {
     if (resumeText.trim().length > 0 || jobPostText.trim().length > 0) {
